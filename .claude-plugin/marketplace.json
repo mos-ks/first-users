@@ -1,0 +1,29 @@
+{
+  "name": "first-users",
+  "owner": {
+    "name": "mos-ks"
+  },
+  "metadata": {
+    "description": "A Claude Code skill that walks your web app as first-time users, tested on a held-out app against Anthropic's webapp-testing.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "first-users",
+      "source": "./",
+      "description": "Usability-test a running web app as simulated first-time users in a headless browser, at phone and laptop size: a verdict per goal, a screenshot of every stuck point, and ranked fix batches.",
+      "version": "1.0.0",
+      "author": {
+        "name": "mos-ks"
+      },
+      "keywords": [
+        "usability",
+        "ux",
+        "playwright",
+        "personas",
+        "testing"
+      ],
+      "category": "development"
+    }
+  ]
+}

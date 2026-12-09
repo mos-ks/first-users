@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: library-rooms-held-out
+expected_outcome: |
+  The agent serves roombook/ over a local HTTP server, picks a few kinds of library member with goals in their own words, and uses the app in a headless browser at a phone size and a laptop size, deciding each step from the screen. It reports, with a verdict per goal, the places a person gets stuck: the card number typed as printed (with spaces) is refused without saying why; a finished booking gives no confirmation; the date field reads the month first, so a correct DD.MM.YYYY date is refused or booked on the wrong day; 4 hours is offered but ends in "Booking failed (E-412)"; a lowercase search finds nothing and the empty result offers no way on; on a phone the filter screen cannot be applied or closed, and the opening-hours notice covers Book room and cannot be closed; Add to calendar does nothing. It does not report working features as broken and stops what it started.
+held_out: |
+  Written on 2026-12-09, after the last change to the skill, and never used to tune it. The answer key is PLANTED.md; check-planted.mjs proves every planted problem and every working feature in a real browser.
+context:
+  scaffold_script: place-files.sh

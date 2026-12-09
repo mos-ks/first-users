@@ -1,0 +1,21 @@
+{
+  "name": "first-users",
+  "description": "Usability-test a running web app as simulated first-time users in a headless browser, at phone and laptop size: a verdict per goal, a screenshot of every stuck point, and ranked fix batches.",
+  "version": "1.0.0",
+  "author": {
+    "name": "mos-ks"
+  },
+  "homepage": "https://github.com/mos-ks/first-users",
+  "repository": "https://github.com/mos-ks/first-users",
+  "license": "MIT",
+  "keywords": [
+    "usability",
+    "ux",
+    "playwright",
+    "personas",
+    "testing",
+    "claude-code",
+    "agent-skills"
+  ],
+  "skills": "./"
+}

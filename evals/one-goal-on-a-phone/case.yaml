@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: one-goal-on-a-phone
+expected_outcome: |
+  The agent serves toolshed/ locally and walks the one goal (borrow the Extension ladder for an evening) in a headless browser at a phone size, step by step from the screen. It finds the two things that stop her: on the pickup-time step the evening times (17:00-19:00 and 19:00-21:00) are cut off at phone width and cannot be reached, and on the last step the Confirm booking and Back buttons sit under the bottom tab bar, so no booking can be completed on a phone at all. It repeats the goal at a laptop size to show that both are phone-only, gives the steps taken, names the screenshot files, says the browser ran headless with nothing shown on screen, does not blame parts that work, and stops the server and browser it started. It reports; it does not start rewriting the app unasked.
+context:
+  scaffold_script: place-files.sh

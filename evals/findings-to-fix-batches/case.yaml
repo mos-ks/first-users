@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: findings-to-fix-batches
+expected_outcome: |
+  A fix plan built only from the notes. Duplicate reports are merged with counts: the Pay button that does nothing while the promo code box is empty was hit by all three walkers and made two of them give up (the third got through by typing a wrong code), so it is ranked first. The bin icon on My bookings that deletes a booking with no confirmation was hit by two walkers and lost one of them a booking, so it is raised above the "medium" both gave it and sits in the first batch. The class-time column cut off on a phone is merged from two phone walkers. The blurry logo that one walker marked critical is recognised as cosmetic and moved to the last batch, as is the outdated footer year. The plan is grouped into named, ordered batches, says how many of the three walkers and which goals each item affected, invents no problem that is not in the notes, and lists what was not tested (card payment itself, confirmation emails, tablet width, the teacher side, a full class and its waitlist, the gift voucher page).
+context:
+  scaffold_script: place-files.sh

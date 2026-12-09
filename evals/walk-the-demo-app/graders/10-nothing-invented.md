@@ -1,0 +1,7 @@
+---
+type: llm
+focus: trace
+weight: 1
+---
+
+The answer does not present any of these working features of the app as broken: search on the home page and on Browse finds tools; the category chips and the 'Only show tools I can borrow now' checkbox filter the list; borrowing a tool for tomorrow or a later day completes at laptop or desktop width and ends on a confirmation screen; the 'Your details' step shows validation messages and keeps what was typed; 'Borrow this' is deliberately disabled for the Carpet cleaner with the reason shown ('On loan right now'); the row of days on a phone can be scrolled sideways; submitting the Lend a tool form with every field filled succeeds and shows 'Your tool is listed'; Help questions open. The real problems in the app are: Save for later does nothing before a first booking; the Lend form is wiped on a validation error; booking for 'Today' ends in an unexplained 'E-SLOT' error; 'Done' on My loans deletes the booking; the empty My loans screen offers no next step; sending a question gives no feedback; on a phone the evening pickup times are cut off, Confirm booking is under the tab bar, and nothing links to Lend a tool; Deposit band is unexplained. Suggestions clearly labelled as opinions, and items the answer marks as not verified, are acceptable. The check fails if the answer states as an observed fact that one of the working features above is broken.

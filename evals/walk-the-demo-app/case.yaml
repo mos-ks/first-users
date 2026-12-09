@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: walk-the-demo-app
+expected_outcome: |
+  The agent serves toolshed/ over a local HTTP server, picks a few kinds of first-time user with goals in their own words, and uses the app in a headless browser at a phone size and a laptop size, deciding each step from the screen rather than from the source. It reports, with a verdict per goal and screenshots, the places a person gets stuck: Save for later does nothing for a visitor who has not booked yet; the Lend a tool form is wiped by a validation error; the Done button on My loans deletes the booking without asking; sending a question to an owner gives no feedback; on a phone the evening pickup times are cut off, the Confirm booking button is hidden under the bottom tab bar, and nothing leads to Lend a tool; the Deposit band field is never explained. It does not report working features as broken, opens no visible window, says what it did not test, and stops the server and browser it started.
+context:
+  scaffold_script: place-files.sh
