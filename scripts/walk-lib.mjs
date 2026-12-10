@@ -222,6 +222,8 @@ export function formatView(res) {
     out.push("content cut off by its own box:");
     for (const t of v.clippedText) out.push(`  "${t.text}"  [${t.hiddenPx}px hidden ${t.axis}${t.ellipsis ? ", ends in …" : ""}]`);
   }
+  if (v.loading && v.loading.length) out.push(`still loading: ${v.loading.length} placeholder(s) on screen (${v.loading.join(", ")})`);
+  if (v.dots && v.dots.count) out.push(`coloured dots with no words or name: ${v.dots.count} (${v.dots.colours} colour${v.dots.colours === 1 ? "" : "s"})`);
   if (groups.inside.length) out.push("inside a scrolling area (swipe it to reach): " + groups.inside.map((c) => `${c.role} "${c.name}"`).join(", "));
   if (groups.sideways.length) out.push("off to the side (the page scrolls sideways): " + groups.sideways.map((c) => `${c.role} "${c.name}"`).join(", "));
   if (groups.above.length) out.push(`above (scrolled past): ${groups.above.length} controls`);

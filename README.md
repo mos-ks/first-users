@@ -99,6 +99,10 @@ app no longer had. That walk produced 96 findings, which became six fix batches.
 - Records each stuck point with a **screenshot and the steps that led there**: dead end,
   dead button, misleading label, form that loses input, error with no way forward, empty
   screen, no feedback, unexplained field.
+- Reads **every first screen as a stranger**, for the faults that pass every functional
+  test: a lone `+` nobody notices, colour dots nobody explained, an empty screen that starts
+  halfway down or leads with zeros, loading that never ends, copy that contradicts what the
+  screen shows.
 - Gives each goal a **verdict** (done, done with friction, gave up) and a step count.
 - **Merges duplicates** across users, **ranks** by goals blocked and people affected, and
   sorts into **three fix batches**. Writes `report.html` and `report.md`.
@@ -133,6 +137,8 @@ Four tasks as people type them, each run 3 times per side. A fresh Claude Code i
 | **All checks** | **94%** (102/108) | **81%** (87/108) | |
 
 **Where it helps, and where it doesn't.** Opus without the skill already opens a headless browser and finds most planted problems: on the library app it found 23 of 24 against the skill's 22. What the skill adds is how it reports. It gives a verdict per goal for each kind of user, which no run without it gave on either app. On the single complaint about a phone, Opus alone found the cut-off evening times in all 3 runs but never tried a laptop, so it could not say the fault is phone only, and gave no steps, no screenshots and no word on what it left running. The skill did all four in every run. On the library app it also found a real problem nobody planted: Saturday bookings that run past closing time. `webapp-testing` checks what it is told to check, so it found fewer problems (20 of 24) and gave no verdicts. Sorting notes someone else took comes out the same either way. One skill run on the toolshed walk hit the 80-turn limit and lost points.
+
+**New case, 2026-12-10.** `first-run-looks-broken` (a small running log with five first-screen faults that pass every functional test: a "great week" for an empty week, a lone wordless `+`, unexplained plan dots, an empty History that starts low with zero counts, stats that never load) ran three times with the skill while it was being written, as `/first-users` with `claude-opus-5-5`: 5/7, then 6/7 after an unplanned bug was taken out of the fixture, then 7/7 after the skill's wording on empty screens was sharpened. It has not been run without the skill, so it is not in the table.
 
 **Cost.** 5 to 13 times the tokens of a plain run, and 6 to 37 minutes per browser task against 2 to 10 without.
 
@@ -210,15 +216,15 @@ node --test scripts/tests/walk-lib.test.mjs
 Set `PLAYWRIGHT_PATH` if Playwright is not in the current project. The end-to-end test takes
 about two minutes.
 
-Eval cases (4 cases in `evals/`, each run with and without the skill; add `--compare <skill folder>` to run other skills as extra sides). These are real model runs through `claude -p` and bill your plan or API key. The three browser cases need Node and Playwright on the machine (`PLAYWRIGHT_PATH` if it is not in a default place); without them every side can only read the source. `findings-to-fix-batches` is read-only.
+Eval cases (5 cases in `evals/`, each run with and without the skill; add `--compare <skill folder>` to run other skills as extra sides). These are real model runs through `claude -p` and bill your plan or API key. The four browser cases need Node and Playwright on the machine (`PLAYWRIGHT_PATH` if it is not in a default place); without them every side can only read the source. `findings-to-fix-batches` is read-only.
 
 ```bash
-BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out --runs 3 --out bench-runs --invoke --fresh --timeout 3600
+BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out first-run-looks-broken --runs 3 --out bench-runs --invoke --fresh --timeout 3600
 python evals/bench/grade.py . bench-runs && python evals/bench/summarize.py bench-runs
 ```
 
-`--fresh` runs a fresh Claude Code install (log in once with `CLAUDE_CONFIG_DIR=~/.claude-fresh claude`, then `/login`), which is what the results above used; without it the runner uses your own login with Sonnet 5.5 and project settings only. `run.py --shell PowerShell` gives both sides PowerShell instead of Bash. On macOS and Linux, `claude plugin eval . --scaffold --allow-tools Bash Write` runs the same cases too. The answer keys for the two demo apps are
-[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md) and [`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md); `node evals/library-rooms-held-out/check-planted.mjs` checks the second app's planted problems in a real browser.
+`--fresh` runs a fresh Claude Code install (log in once with `CLAUDE_CONFIG_DIR=~/.claude-fresh claude`, then `/login`), which is what the results above used; without it the runner uses your own login with Sonnet 5.5 and project settings only. `run.py --shell PowerShell` gives both sides PowerShell instead of Bash. On macOS and Linux, `claude plugin eval . --scaffold --allow-tools Bash Write` runs the same cases too. The answer keys for the three demo apps are
+[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md), [`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md) and [`evals/first-run-looks-broken/PLANTED.md`](evals/first-run-looks-broken/PLANTED.md); `node evals/library-rooms-held-out/check-planted.mjs` and `node evals/first-run-looks-broken/check-planted.mjs` check those apps' planted problems in a real browser.
 
 ## Limits
 

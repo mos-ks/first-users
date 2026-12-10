@@ -188,15 +188,15 @@ node --test scripts/tests/walk-lib.test.mjs
 
 Playwright가 현재 프로젝트에 없으면 `PLAYWRIGHT_PATH`를 설정하세요. 엔드투엔드 테스트는 약 2분 걸립니다.
 
-평가 사례(`evals/`의 4개 사례를 각각 스킬 있이, 없이 실행합니다. `--compare <skill folder>`를 추가하면 다른 스킬을 추가 조건으로 실행합니다). 이들은 `claude -p`를 통한 실제 모델 실행이므로 요금제나 API 키에 과금됩니다. 브라우저 사례 세 개에는 컴퓨터에 Node와 Playwright가 필요합니다(기본 위치에 없으면 `PLAYWRIGHT_PATH`). 없으면 모든 조건이 소스만 읽을 수 있습니다. `findings-to-fix-batches`는 읽기 전용입니다.
+평가 사례(`evals/`의 5개 사례를 각각 스킬 있이, 없이 실행합니다. `--compare <skill folder>`를 추가하면 다른 스킬을 추가 조건으로 실행합니다). 이들은 `claude -p`를 통한 실제 모델 실행이므로 요금제나 API 키에 과금됩니다. 브라우저 사례 네 개에는 컴퓨터에 Node와 Playwright가 필요합니다(기본 위치에 없으면 `PLAYWRIGHT_PATH`). 없으면 모든 조건이 소스만 읽을 수 있습니다. `findings-to-fix-batches`는 읽기 전용입니다.
 
 ```bash
-BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out --runs 3 --out bench-runs --invoke --fresh --timeout 3600
+BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out first-run-looks-broken --runs 3 --out bench-runs --invoke --fresh --timeout 3600
 python evals/bench/grade.py . bench-runs && python evals/bench/summarize.py bench-runs
 ```
 
-`--fresh`는 깨끗한 Claude Code 설치로 실행하며(`CLAUDE_CONFIG_DIR=~/.claude-fresh claude`로 한 번 로그인한 뒤 `/login`), 위 결과가 이 방식을 썼습니다. 이 옵션이 없으면 러너는 Sonnet 5.5와 프로젝트 설정만으로 본인 로그인을 사용합니다. `run.py --shell PowerShell`은 양쪽 조건에 Bash 대신 PowerShell을 줍니다. macOS와 Linux에서는 `claude plugin eval . --scaffold --allow-tools Bash Write`로도 같은 사례를 실행할 수 있습니다. 두 데모 앱의 정답 키는
-[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md)와 [`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md)입니다. `node evals/library-rooms-held-out/check-planted.mjs`는 두 번째 앱에 심은 문제를 실제 브라우저에서 확인합니다.
+`--fresh`는 깨끗한 Claude Code 설치로 실행하며(`CLAUDE_CONFIG_DIR=~/.claude-fresh claude`로 한 번 로그인한 뒤 `/login`), 위 결과가 이 방식을 썼습니다. 이 옵션이 없으면 러너는 Sonnet 5.5와 프로젝트 설정만으로 본인 로그인을 사용합니다. `run.py --shell PowerShell`은 양쪽 조건에 Bash 대신 PowerShell을 줍니다. macOS와 Linux에서는 `claude plugin eval . --scaffold --allow-tools Bash Write`로도 같은 사례를 실행할 수 있습니다. 세 데모 앱의 정답 키는
+[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md), [`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md), [`evals/first-run-looks-broken/PLANTED.md`](evals/first-run-looks-broken/PLANTED.md)입니다. `node evals/library-rooms-held-out/check-planted.mjs`와 `node evals/first-run-looks-broken/check-planted.mjs`는 두 번째와 세 번째 앱에 심은 문제를 실제 브라우저에서 확인합니다.
 
 ## 한계
 

@@ -124,3 +124,18 @@ test("the text view names cut-off, covered and below-the-fold controls", () => {
   assert.match(text, /356px more below/);
   assert.doesNotMatch(text, /abc/);
 });
+
+test("the text view says what is still loading and counts unnamed coloured dots", () => {
+  const base = {
+    step: 1, headless: true, viewport: { name: "phone", width: 390, height: 844 }, notes: [], actions: [], feel: [],
+    view: {
+      title: "History", url: "http://127.0.0.1:1/#/history", vw: 390, vh: 844, scrollY: 0, pageHeight: 844, dialog: false,
+      headings: { screen: [], below: [] }, text: ["0 runs"], below: [], clippedText: [], controls: [],
+    },
+  };
+  const text = formatView({ ...base, view: { ...base.view, loading: ["div.skeleton", "section[aria-busy]"], dots: { count: 3, colours: 2 } } });
+  assert.match(text, /still loading: 2 placeholder\(s\) on screen \(div\.skeleton, section\[aria-busy\]\)/);
+  assert.match(text, /coloured dots with no words or name: 3 \(2 colours\)/);
+  const quiet = formatView({ ...base, view: { ...base.view, loading: [], dots: { count: 0, colours: 0 } } });
+  assert.doesNotMatch(quiet, /still loading|coloured dots/);
+});

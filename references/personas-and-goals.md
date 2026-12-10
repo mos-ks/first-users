@@ -50,7 +50,10 @@ The goals people forget, which is where the worst findings sit:
 - **The second visit.** Find what I did yesterday. Do the same thing again.
 - **The empty start.** Open each main screen before doing anything. In one app a blank first
   run greeted a new user with a message meant for someone who had finished their day, and it
-  read as "there is nothing here".
+  read as "there is nothing here". Look for the first-screen faults in
+  [stuck-points.md](stuck-points.md): an empty state that starts halfway down or leads with
+  zeros, loading that never ends, colour dots nobody explained, a lone `+` nobody notices,
+  copy that contradicts what the screen shows.
 - **Asking for help.** Follow the app's own help or tour once. In one app the onboarding
   tour described a layout the app no longer had.
 - **The honest mistake.** A field left empty, a phone number typed with spaces, the back

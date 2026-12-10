@@ -16,6 +16,25 @@ at all. The `kind` values are the ones `report.py` accepts.
 | `missing-knowledge` | asked for something the screen never explained | a required field, option or code whose meaning appears in no view, help included | help one tap away explains it |
 | `other` | anything else that cost the person something | | |
 
+## First-screen faults that pass every test
+
+These cost a newcomer the most and are the easiest to walk past, because every handler works.
+They come from what the screen says and shows. Open each main screen before doing anything,
+read it as someone who has never seen the app, and record what you meet in the kinds above:
+
+| what the newcomer meets | kind | how it shows in a walk | not a finding when |
+|---|---|---|---|
+| the way to add or start is a lone `+` or icon with no words, on a row of its own, and the screen that asks for it ("Log your first run") offers no button | `missing-knowledge`, or `dead-end` if no screen leads there | a control listed as `"+"` or `(no name a person can read)`; the goal's first step is not on the screen that asks for it | the icon has a visible label, or the asking screen links to it |
+| coloured dots or circles whose meaning is written nowhere | `missing-knowledge` | `coloured dots with no words or name` in the view; the screenshot shows the colours; nothing on screen or in Help names them | a legend in words or a named icon is on the same screen |
+| an empty screen that looks broken: it starts halfway down, leads with zeros ("0 runs · 0 km"), or says nothing about what will appear | `empty-no-next-step` | the screenshot shows the empty band above the content; the text starts with zero counts; no control beyond the menu | it says what will appear and offers the first action |
+| loading that never ends: skeleton bars or "Loading…" still there after a wait, with no reason | `no-feedback` | `still loading:` in the view after `wait:5000` and a second look; still there after you complete a goal and come back | it finishes, or says what it waits for and offers a retry |
+| copy that contradicts the screen or the moment: a "great week" for a new user with nothing done, "all unlocked" with none earned, a morning greeting in the evening, content the app could not know | `misleading-label` | the line and the numbers or state beside it disagree in the same view | the copy matches the data shown |
+| two controls that seem to do the same thing ("+" and "Add item" on one screen) | `misleading-label` | two names for one action in the controls list; the person cannot tell which to use | they lead to different things and say so |
+| a row of chips or tabs cut at the edge with nothing that says more exist | `cut-off` | `inside a scrolling area (swipe it to reach)` with no visible sign in the screenshot, or `CUT OFF` | a fade, arrow or visible scrollbar shows there is more |
+
+Severity follows the person: a first screen that made them think the app was broken or empty
+is `major` even if they found their way later; it is a `blocker` if they gave up there.
+
 ## Telling neighbours apart
 
 - **Does nothing or no feedback?** If nothing at all changed, `does-nothing`. If something
@@ -25,7 +44,9 @@ at all. The `kind` values are the ones `report.py` accepts.
 - **Misleading label or missing knowledge?** If they picked wrongly because of the words,
   `misleading-label`. If they could not pick at all, `missing-knowledge`.
 - **One problem or two?** Two if fixing one would leave the other. A form that wipes itself
-  on an error, and an unexplained field on the same form, are two.
+  on an error, and an unexplained field on the same form, are two. So are an empty screen that
+  leads with zeros and starts halfway down, and a loader on it that never finishes: a loader
+  that works would still leave the empty screen looking broken.
 
 ## Confirming before you record
 
@@ -42,7 +63,9 @@ at all. The `kind` values are the ones `report.py` accepts.
 - Something you dislike but that cost the persona nothing. Leave taste out.
 - A missing feature the app never promised.
 - A bug you inferred from the code and did not meet.
-- Layout nits (a pixel off, slightly uneven spacing). Those belong to a visual check.
+- Layout nits (a pixel off, slightly uneven spacing). Those belong to a visual check. A fault
+  that cost the persona something is not a nit: they did not see the `+`, could not tell what a
+  dot meant, or took an empty screen for a broken one.
 - A console error with no visible effect. Mention it once in the chat summary, not as a
   finding.
 

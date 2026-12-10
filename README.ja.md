@@ -188,15 +188,15 @@ node --test scripts/tests/walk-lib.test.mjs
 
 Playwright が現在のプロジェクトにない場合は `PLAYWRIGHT_PATH` を設定してください。エンドツーエンドテストには約2分かかります。
 
-評価ケース(`evals/` に4件。それぞれスキルありとなしで実行します。`--compare <skill folder>` を加えると、ほかのスキルを追加の側として実行できます)。これらは `claude -p` を通した実際のモデル実行で、お使いのプランまたは API キーに課金されます。ブラウザを使う3つのケースには、マシンに Node と Playwright が必要です(デフォルトの場所にない場合は `PLAYWRIGHT_PATH`)。ないと、どの側もソースを読むことしかできません。`findings-to-fix-batches` は読み取り専用です。
+評価ケース(`evals/` に5件。それぞれスキルありとなしで実行します。`--compare <skill folder>` を加えると、ほかのスキルを追加の側として実行できます)。これらは `claude -p` を通した実際のモデル実行で、お使いのプランまたは API キーに課金されます。ブラウザを使う4つのケースには、マシンに Node と Playwright が必要です(デフォルトの場所にない場合は `PLAYWRIGHT_PATH`)。ないと、どの側もソースを読むことしかできません。`findings-to-fix-batches` は読み取り専用です。
 
 ```bash
-BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out --runs 3 --out bench-runs --invoke --fresh --timeout 3600
+BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out first-run-looks-broken --runs 3 --out bench-runs --invoke --fresh --timeout 3600
 python evals/bench/grade.py . bench-runs && python evals/bench/summarize.py bench-runs
 ```
 
-`--fresh` は新規の Claude Code インストールで実行します(`CLAUDE_CONFIG_DIR=~/.claude-fresh claude` で一度ログインし、`/login` を実行)。上の結果はこの設定で取りました。`--fresh` を付けないと、ご自身のログインで Sonnet 5.5 を使い、プロジェクト設定だけを読み込みます。`run.py --shell PowerShell` を使うと、両方の側に Bash の代わりに PowerShell を与えます。macOS と Linux では、`claude plugin eval . --scaffold --allow-tools Bash Write` でも同じケースを実行できます。2つのデモアプリの答えは
-[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md) と [`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md) にあります。`node evals/library-rooms-held-out/check-planted.mjs` は、2つ目のアプリに仕込んだ問題を実際のブラウザで確認します。
+`--fresh` は新規の Claude Code インストールで実行します(`CLAUDE_CONFIG_DIR=~/.claude-fresh claude` で一度ログインし、`/login` を実行)。上の結果はこの設定で取りました。`--fresh` を付けないと、ご自身のログインで Sonnet 5.5 を使い、プロジェクト設定だけを読み込みます。`run.py --shell PowerShell` を使うと、両方の側に Bash の代わりに PowerShell を与えます。macOS と Linux では、`claude plugin eval . --scaffold --allow-tools Bash Write` でも同じケースを実行できます。3つのデモアプリの答えは
+[`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md)、[`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md)、[`evals/first-run-looks-broken/PLANTED.md`](evals/first-run-looks-broken/PLANTED.md) にあります。`node evals/library-rooms-held-out/check-planted.mjs` と `node evals/first-run-looks-broken/check-planted.mjs` は、2つ目と3つ目のアプリに仕込んだ問題を実際のブラウザで確認します。
 
 ## 限界
 

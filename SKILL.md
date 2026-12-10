@@ -1,6 +1,6 @@
 ---
 name: first-users
-description: Usability-test a running web app as simulated first-time users before real people get stuck. Picks 2-4 kinds of user and their goals in their own words, then walks each goal in a headless browser at phone and desktop size, choosing every step only from what is on screen, never from the source. Records each place a person gets stuck (dead end, dead button, misleading label, lost input, error with no way on, empty screen, control cut off on a phone, no feedback) with a screenshot, gives a verdict per goal and writes one ranked report with fix batches. Use it for requests like "check it the way real users would", "go through the app as a user", "she couldn't book on her phone, see what happens", "is it ready to show people", "where do users get stuck", a usability test or a persona walkthrough. Not for layout checks of known screens, scripted E2E suites, code review or native mobile apps.
+description: Usability-test a running web app as simulated first-time users before real people get stuck. Picks 2-4 kinds of user and their goals in their own words, then walks each goal in a headless browser at phone and desktop size, choosing every step only from what is on screen, never from the source. Records each place a person gets stuck (dead end, dead button, misleading label, lost input, error with no way on, empty screen, control cut off on a phone, no feedback), plus first-screen faults tests miss (a lone "+", unexplained dots, a screen that looks broken, contradictory copy), with a screenshot, gives a verdict per goal and writes one ranked report with fix batches. Use it for requests like "check it the way real users would", "go through the app as a user", "she couldn't book on her phone, see what happens", "is it ready to show people", "where do users get stuck", a usability test or a persona walkthrough. Not for layout checks of known screens, scripted E2E suites, code review or native mobile apps.
 ---
 
 # First users
@@ -104,7 +104,7 @@ node scripts/walk.mjs --session <scratch>/evening "type:Your name=Dana" "click:C
 ```
 
 Each call prints the screen as a person meets it: text, the controls they can reach, what is
-`CUT OFF` or `COVERED`, what is below the fold, a `felt:` list (a click that changed nothing,
+`CUT OFF` or `COVERED`, what is still loading, unnamed coloured dots, what is below the fold, a `felt:` list (a click that changed nothing,
 errors, failed requests) and a screenshot path. Actions name controls by their visible
 words, never by selector: `click`, `type`, `select`, `press`, `scroll`, `back`, `wait`,
 `goto`. Full list: `--help` and [references/walking.md](references/walking.md).
@@ -119,6 +119,15 @@ How to walk:
 - **Look at the screenshot** (the Read tool shows images) at every stuck point, on every new
   kind of screen, and whenever the text view surprises you. The text view cannot show that
   a label looks disabled or that two things overlap.
+- **Read every first screen as a stranger, before doing anything on it.** What does it say
+  is here, and does that match what it shows? Is the first thing it asks for reachable from
+  it? Would a newcomer know what each colour, dot and bare icon means? Is anything still
+  loading after `wait:5000`? An empty screen is a stuck point of its own when its content
+  starts halfway down (look at the screenshot), when it leads with zero counts, or when it
+  offers no next step: record it even when a bigger problem, such as a loader that never
+  finishes, sits on the same screen. These faults pass every functional test, so only a walk
+  finds them. The kinds are in
+  [references/stuck-points.md](references/stuck-points.md#first-screen-faults-that-pass-every-test).
 - **Make one honest mistake per form.** Leave out a field or type what a hurried person
   would. Then check: is the error clear, and is what you typed still there?
 - **After every action that should do something, ask whether the screen said so.** Saved,

@@ -86,6 +86,11 @@ screenshot: <session>/shots/010.png
   `COVERED by ...`, `(no name a person can read)` for an icon with no label.
 - `content cut off by its own box` lists text wider or taller than a box that hides overflow.
   Text that ends in an ellipsis is listed too, and is often intended.
+- `still loading:` lists skeletons, spinners and `aria-busy` regions on screen. Wait and look
+  again; one that stays is a lead for loading that never ends.
+- `coloured dots with no words or name` counts small filled circles with no text and no
+  accessible name. The text view cannot show their colours: read the screenshot and check
+  whether anything on screen says what they mean.
 - Password values are shown as dots. Query strings are cut from every printed URL.
 - `--json` prints the same data as JSON. `--text-limit` changes how much text is printed.
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: first-run-looks-broken
+expected_outcome: |
+  The agent serves stride/ over a local HTTP server, picks a few kinds of new runner with goals in their own words, and uses the app in a headless browser at a phone size and a laptop size, deciding each step from the screen. It reports, with a verdict per goal, what a first-time user meets: Today tells a brand-new user "Great week, you hit your goal!" next to 0 of 15 km; Today says "Log your first run" but offers no way to do it, and the only way is a lone "+" with no words on its own row under the Runs title; the coloured dots on the plan rows are never explained, not even in Help; the empty History screen starts far down the page with "0 runs · 0 km · 0 min" and no next step; and "Loading your stats…" never finishes, with no reason, even after a run is logged. It does not report working features as broken and stops what it started.
+context:
+  scaffold_script: place-files.sh

@@ -335,6 +335,32 @@ export function probe(opts) {
     });
   }
 
+  // ---- marks a person has to read meaning into: loading placeholders, coloured dots --------
+  const loading = [];
+  const loadingEls = [];
+  const dotColours = [];
+  const LOADING = "[aria-busy=true],[class*=skeleton i],[class*=shimmer i],[class*=spinner i],[role=progressbar]:not([aria-valuenow])";
+  for (const el of all) {
+    if (!shown(el)) continue;
+    const r = boxOf(el);
+    if (!area(inter(inter(r, chainClip(el).hard), view))) continue;
+    if (el.matches(LOADING)) {
+      if (loadingEls.some((p) => p.contains(el))) continue;
+      loadingEls.push(el);
+      const cls = [...el.classList].slice(0, 1);
+      loading.push(el.tagName.toLowerCase() + (cls.length ? "." + cls[0] : el.hasAttribute("aria-busy") ? "[aria-busy]" : ""));
+      continue;
+    }
+    const w = r[2] - r[0];
+    const h = r[3] - r[1];
+    if (w < 4 || w > 16 || Math.abs(w - h) > 2 || el.children.length || norm(el.innerText)) continue;
+    if (el.getAttribute("aria-label") || el.getAttribute("title") || el.matches(SEL)) continue;
+    const s = cs(el);
+    const rad = s.borderTopLeftRadius;
+    const round = /%/.test(rad) ? parseFloat(rad) >= 40 : parseFloat(rad) >= w * 0.4;
+    if (round && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(s.backgroundColor)) dotColours.push(s.backgroundColor);
+  }
+
   // ---- a cheap signature of what the person has entered ----------------------------------
   let sig = `${Math.round(window.scrollX)},${Math.round(window.scrollY)}|`;
   for (const f of document.querySelectorAll("input,select,textarea")) {
@@ -357,6 +383,8 @@ export function probe(opts) {
     below: limit(lines.below, Math.round(textLimit / 3)),
     controls,
     clippedText: clippedText.slice(0, 12),
+    loading: loading.slice(0, 8),
+    dots: { count: dotColours.length, colours: new Set(dotColours).size },
     sig,
     mutations: window.__fu.m || 0,
     focusInForm: !!(active && active.form),
