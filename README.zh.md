@@ -184,14 +184,14 @@ node --test scripts/tests/walk-lib.test.mjs
 
 如果 Playwright 不在当前项目中，请设置 `PLAYWRIGHT_PATH`。端到端测试大约需要两分钟。
 
-评测用例（`evals/` 中有 5 个用例，每个都在有和没有该 skill 的情况下运行；加上 `--compare <skill folder>` 可把其他 skill 作为额外的对照方运行）。这些是通过 `claude -p` 进行的真实模型运行，会消耗你的订阅额度或 API key。四个浏览器用例需要机器上有 Node 和 Playwright（如果不在默认位置，请设置 `PLAYWRIGHT_PATH`）；没有它们时，每一方都只能读源码。`findings-to-fix-batches` 是只读的。
+评测用例（`evals/` 中有 6 个用例，每个都在有和没有该 skill 的情况下运行；加上 `--compare <skill folder>` 可把其他 skill 作为额外的对照方运行）。这些是通过 `claude -p` 进行的真实模型运行，会消耗你的订阅额度或 API key。五个浏览器用例需要机器上有 Node 和 Playwright（如果不在默认位置，请设置 `PLAYWRIGHT_PATH`）；没有它们时，每一方都只能读源码。`findings-to-fix-batches` 是只读的。
 
 ```bash
-BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out first-run-looks-broken --runs 3 --out bench-runs --invoke --fresh --timeout 3600
+BENCH_CONFIG_DIR=~/.claude-fresh python evals/bench/run.py . --cases walk-the-demo-app one-goal-on-a-phone findings-to-fix-batches library-rooms-held-out first-run-looks-broken chores-claims-wrong --runs 3 --out bench-runs --invoke --fresh --timeout 3600
 python evals/bench/grade.py . bench-runs && python evals/bench/summarize.py bench-runs
 ```
 
-`--fresh` 会运行全新安装的 Claude Code（先用 `CLAUDE_CONFIG_DIR=~/.claude-fresh claude` 登录一次，然后 `/login`），上面的结果就是这样得到的；不带它时，运行器使用你自己的登录，只用 Sonnet 5.5 和项目设置。`run.py --shell PowerShell` 会让双方都使用 PowerShell 而不是 Bash。在 macOS 和 Linux 上，`claude plugin eval . --scaffold --allow-tools Bash Write` 也会运行同样的用例。三个演示应用的答案是 [`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md)、[`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md) 和 [`evals/first-run-looks-broken/PLANTED.md`](evals/first-run-looks-broken/PLANTED.md)；`node evals/library-rooms-held-out/check-planted.mjs` 和 `node evals/first-run-looks-broken/check-planted.mjs` 会在真实浏览器中检查后两个应用的预设问题。
+`--fresh` 会运行全新安装的 Claude Code（先用 `CLAUDE_CONFIG_DIR=~/.claude-fresh claude` 登录一次，然后 `/login`），上面的结果就是这样得到的；不带它时，运行器使用你自己的登录，只用 Sonnet 5.5 和项目设置。`run.py --shell PowerShell` 会让双方都使用 PowerShell 而不是 Bash。在 macOS 和 Linux 上，`claude plugin eval . --scaffold --allow-tools Bash Write` 也会运行同样的用例。四个演示应用的答案是 [`evals/walk-the-demo-app/PLANTED.md`](evals/walk-the-demo-app/PLANTED.md)、[`evals/library-rooms-held-out/PLANTED.md`](evals/library-rooms-held-out/PLANTED.md)、[`evals/first-run-looks-broken/PLANTED.md`](evals/first-run-looks-broken/PLANTED.md) 和 [`evals/chores-claims-wrong/PLANTED.md`](evals/chores-claims-wrong/PLANTED.md)；`node evals/library-rooms-held-out/check-planted.mjs`、`node evals/first-run-looks-broken/check-planted.mjs` 和 `node evals/chores-claims-wrong/check-planted.mjs` 会在真实浏览器中检查后三个应用的预设问题。
 
 ## 局限
 

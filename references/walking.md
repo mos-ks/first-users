@@ -91,6 +91,10 @@ screenshot: <session>/shots/010.png
 - `coloured dots with no words or name` counts small filled circles with no text and no
   accessible name. The text view cannot show their colours: read the screenshot and check
   whether anything on screen says what they mean.
+- `worth a second look` lists what the words and marks claim that a person may trip on: a
+  touch word with a mouse (or a mouse word on a phone), a negative amount "left", a "nothing"
+  while list rows show, rows of one list that all say the same word, something that opens with
+  no chevron. Each is a lead: read the screenshot and decide whether it cost the persona.
 - Password values are shown as dots. Query strings are cut from every printed URL.
 - `--json` prints the same data as JSON. `--text-limit` changes how much text is printed.
 

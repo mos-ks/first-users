@@ -187,6 +187,34 @@ function controlLine(c) {
   return `${c.role} ${name}${bits.length ? "  [" + bits.join("; ") + "]" : ""}`;
 }
 
+// Words and marks on screen that claim something a person may trip on: a touch word with a
+// mouse (or a mouse word on a phone), a negative amount "left", a "nothing" over rows that
+// show, rows that all say the same, a disclosure with no chevron. Leads, not findings.
+const TOUCH_WORDS = /\b(tap|taps|tapped|tapping|swipe|swiping|long[- ]press|pinch)\b/i;
+const MOUSE_WORDS = /\b(click|clicks|clicked|clicking|right[- ]click|double[- ]click|hover)\b/i;
+const NEG_LEFT = /(?:^|[\s(])[-\u{2212}\u{2013}]\s?\p{Sc}?\s?\d[\d.,']*\s?(?:\p{Sc}|[a-z%]{1,4})?\s+(?:left|remaining|to go|available)\b/iu;
+const EMPTY_CLAIM = /^(nothing\b|no (?:\S+ ){0,2}(?:yet|today|scheduled|planned|due|here|left)\b|(?:all|you're|you are) (?:clear|done|caught up)\b)/i;
+export function claimNotes(v) {
+  const notes = [];
+  const lines = v.text || [];
+  if (v.touch !== undefined) {
+    const re = v.touch ? MOUSE_WORDS : TOUCH_WORDS;
+    const hit = lines.find((l) => re.test(l));
+    if (hit) notes.push(`says "${re.exec(hit)[0].toLowerCase()}" ${v.touch ? "on a touch screen" : "to someone with a mouse"}: "${hit.slice(0, 60)}"`);
+  }
+  for (const l of lines) {
+    const m = NEG_LEFT.exec(l);
+    if (m) notes.push(`a negative amount "left": "${m[0].trim()}"`);
+  }
+  if (v.rows) {
+    const hit = lines.find((l) => l.length <= 48 && EMPTY_CLAIM.test(l));
+    if (hit) notes.push(`says "${hit}" while ${v.rows} list row(s) show`);
+  }
+  for (const s of v.sameRows || []) notes.push(`every row of a list says "${s.words.join('", "')}" (${s.rows} rows): what tells them apart?`);
+  for (const n of v.noChevron || []) notes.push(`opens and closes but shows no chevron: "${n}"`);
+  return notes;
+}
+
 // The compact text view an agent reads instead of the page source.
 export function formatView(res) {
   const out = [];
@@ -224,6 +252,11 @@ export function formatView(res) {
   }
   if (v.loading && v.loading.length) out.push(`still loading: ${v.loading.length} placeholder(s) on screen (${v.loading.join(", ")})`);
   if (v.dots && v.dots.count) out.push(`coloured dots with no words or name: ${v.dots.count} (${v.dots.colours} colour${v.dots.colours === 1 ? "" : "s"})`);
+  const claims = claimNotes(v);
+  if (claims.length) {
+    out.push("worth a second look (what the words and marks claim):");
+    for (const c of claims) out.push("  - " + c);
+  }
   if (groups.inside.length) out.push("inside a scrolling area (swipe it to reach): " + groups.inside.map((c) => `${c.role} "${c.name}"`).join(", "));
   if (groups.sideways.length) out.push("off to the side (the page scrolls sideways): " + groups.sideways.map((c) => `${c.role} "${c.name}"`).join(", "));
   if (groups.above.length) out.push(`above (scrolled past): ${groups.above.length} controls`);

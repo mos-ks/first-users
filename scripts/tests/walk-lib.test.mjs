@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseAction, parseViewport, matchControl, isLocalUrl, redactUrl, formatView, PRESETS } from "../walk-lib.mjs";
+import { parseAction, parseViewport, matchControl, isLocalUrl, redactUrl, formatView, claimNotes, PRESETS } from "../walk-lib.mjs";
 
 const ctl = (i, role, name, extra = {}) => ({ i, role, name, tag: role === "select" ? "select" : "x", where: "screen", state: {}, ...extra });
 
@@ -138,4 +138,19 @@ test("the text view says what is still loading and counts unnamed coloured dots"
   assert.match(text, /coloured dots with no words or name: 3 \(2 colours\)/);
   const quiet = formatView({ ...base, view: { ...base.view, loading: [], dots: { count: 0, colours: 0 } } });
   assert.doesNotMatch(quiet, /still loading|coloured dots/);
+});
+
+test("claims worth a second look: pointer words, negative left, a false nothing, same rows, no chevron", () => {
+  const notes = claimNotes({
+    text: ["Tap a task to edit it.", "December -605 € left", "Nothing due today"], touch: false, rows: 3,
+    sameRows: [{ words: ["overdue"], rows: 16 }], noChevron: ["Show 4 more done"],
+  });
+  assert.equal(notes.length, 5);
+  assert.match(notes[0], /says "tap" to someone with a mouse/);
+  assert.match(notes[1], /negative amount "left": "-605 € left"/);
+  assert.match(notes[2], /says "Nothing due today" while 3 list row/);
+  assert.match(notes[3], /every row of a list says "overdue" \(16 rows\)/);
+  assert.match(notes[4], /no chevron: "Show 4 more done"/);
+  assert.deepEqual(claimNotes({ text: ["Tap a task to edit it.", "605 € left", "Nothing due today"], touch: true, rows: 0 }), []);
+  assert.match(claimNotes({ text: ["Click a row"], touch: true })[0], /says "click" on a touch screen/);
 });

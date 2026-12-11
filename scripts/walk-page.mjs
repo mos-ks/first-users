@@ -361,6 +361,52 @@ export function probe(opts) {
     if (round && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(s.backgroundColor)) dotColours.push(s.backgroundColor);
   }
 
+  // ---- what the rows and disclosures claim: rows that all say the same, a disclosure ------
+  // ---- with no chevron, how many list rows show (for a "nothing" that is false) ------------
+  const touch = navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
+  const CHEVRON = /[›‹⌄⌃˅˄▾▸▴◂▼▲▶►❯❮⌵]/;
+  const pseudoMark = (n) => ["::before", "::after"].some((ps) => {
+    const s = getComputedStyle(n, ps);
+    if (!s.content || /^(none|normal)$/.test(s.content) || s.display === "none") return false;
+    return !/^(""|'')$/.test(s.content) || (parseFloat(s.width) > 0 && (parseFloat(s.borderRightWidth) > 0 || s.backgroundImage !== "none"));
+  });
+  const noChevron = [];
+  for (const el of root.querySelectorAll("[aria-expanded],summary")) {
+    if (!shown(el) || !area(inter(boxOf(el), view))) continue;
+    const marker = el.tagName === "SUMMARY" && cs(el).display === "list-item" && cs(el).listStyleType !== "none";
+    const kids = [...el.querySelectorAll("*")];
+    const chevron = marker || CHEVRON.test(el.innerText || "") || pseudoMark(el) || kids.some((k) => shown(k) && (pseudoMark(k) ||
+      (k.matches("svg,img,i,[class*=chevron i],[class*=caret i],[class*=arrow i],[data-icon]") && area(boxOf(k)) >= 16)));
+    if (!chevron) noChevron.push(cut(norm(el.innerText) || norm(el.getAttribute("aria-label")) || "(no name)", 40));
+  }
+  const rowTexts = (row) => {
+    const out = new Set();
+    const w = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const t = norm(n.textContent).toLowerCase();
+      const ctl = n.parentElement && n.parentElement.closest(SKIP + ",a");
+      // a button inside the row is left out; a button that is the whole row is the row
+      const inner = ctl && row.contains(ctl) && ctl.getBoundingClientRect().width < 0.8 * row.getBoundingClientRect().width;
+      if (t && !/^[\d\s.,:%+\-]+$/.test(t) && n.parentElement && !inner && !(ctl && !row.contains(ctl))) out.add(t);
+    }
+    return out;
+  };
+  let rowCount = 0;
+  const sameRows = [];
+  const byList = new Map();
+  for (const row of root.querySelectorAll("li,tr,[role=listitem],[role=row]")) {
+    if (!shown(row) || !norm(row.innerText) || !area(inter(inter(boxOf(row), chainClip(row).hard), view))) continue;
+    rowCount++;
+    if (!byList.has(row.parentElement)) byList.set(row.parentElement, []);
+    byList.get(row.parentElement).push(row);
+  }
+  for (const rowsOf of byList.values()) {
+    if (rowsOf.length < 2) continue;
+    const sets = rowsOf.map(rowTexts);
+    const common = [...sets[0]].filter((t) => sets.every((s) => s.has(t)));
+    if (common.length) sameRows.push({ words: common.slice(0, 2), rows: rowsOf.length });
+  }
+
   // ---- a cheap signature of what the person has entered ----------------------------------
   let sig = `${Math.round(window.scrollX)},${Math.round(window.scrollY)}|`;
   for (const f of document.querySelectorAll("input,select,textarea")) {
@@ -385,6 +431,10 @@ export function probe(opts) {
     clippedText: clippedText.slice(0, 12),
     loading: loading.slice(0, 8),
     dots: { count: dotColours.length, colours: new Set(dotColours).size },
+    touch,
+    rows: rowCount,
+    sameRows: sameRows.slice(0, 4),
+    noChevron: noChevron.slice(0, 6),
     sig,
     mutations: window.__fu.m || 0,
     focusInForm: !!(active && active.form),

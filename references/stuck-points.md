@@ -31,6 +31,12 @@ read it as someone who has never seen the app, and record what you meet in the k
 | copy that contradicts the screen or the moment: a "great week" for a new user with nothing done, "all unlocked" with none earned, a morning greeting in the evening, content the app could not know | `misleading-label` | the line and the numbers or state beside it disagree in the same view | the copy matches the data shown |
 | two controls that seem to do the same thing ("+" and "Add item" on one screen) | `misleading-label` | two names for one action in the controls list; the person cannot tell which to use | they lead to different things and say so |
 | a row of chips or tabs cut at the edge with nothing that says more exist | `cut-off` | `inside a scrolling area (swipe it to reach)` with no visible sign in the screenshot, or `CUT OFF` | a fade, arrow or visible scrollbar shows there is more |
+| a summary that says "Nothing due today" or "All done" over a list that has items, often because it counted only part of the list | `misleading-label` | `says "Nothing ..." while N list row(s) show` under `worth a second look`; the banner and the list disagree in one view, and stay so after you add an item | the summary counts what it says it counts |
+| rows of one group that all look the same: each repeats the group's status ("Overdue" on every Overdue row) instead of what tells them apart | `missing-knowledge` | `every row of a list says "overdue"`; the person cannot find the one they want without reading every title | the rows differ in something visible: room, time, picture |
+| words for the other pointer: "tap" for someone with a mouse, "click" on a phone | `misleading-label` | `says "tap" to someone with a mouse` | the word fits both ("select", "open") |
+| a negative amount "left" ("-605 € left") | `misleading-label` | `a negative amount "left"` | it says how much over |
+| something that opens with no chevron or sign, often only on a phone, where the chevron was dropped to make the row fit | `missing-knowledge` | `opens and closes but shows no chevron`; compare the same screen at the other size | a chevron, plus sign or arrow shows at that size |
+| a window's own controls (close, minimise) folded into "…" at a narrow width while the app's buttons stay | `missing-knowledge` | close or minimise is missing from the controls list and shows only inside a menu | the app's own buttons fold first |
 
 Severity follows the person: a first screen that made them think the app was broken or empty
 is `major` even if they found their way later; it is a `blocker` if they gave up there.
@@ -63,9 +69,12 @@ is `major` even if they found their way later; it is a `blocker` if they gave up
 - Something you dislike but that cost the persona nothing. Leave taste out.
 - A missing feature the app never promised.
 - A bug you inferred from the code and did not meet.
-- Layout nits (a pixel off, slightly uneven spacing). Those belong to a visual check. A fault
-  that cost the persona something is not a nit: they did not see the `+`, could not tell what a
-  dot meant, or took an empty screen for a broken one.
+- Layout nits (a pixel off, slightly uneven spacing, a field a few pixels off-centre, short
+  values stacked one per line, a generic "Note" title above the note's own). Those belong to a
+  visual check. A fault that cost the persona something is not a nit: they did not see the `+`,
+  could not tell what a dot meant, or took an empty screen for a broken one.
+- A home-screen or OS widget, notification or tray menu. The walk sees web pages only: say it
+  is not tested, and that it needs the platform's own render and a real device.
 - A console error with no visible effect. Mention it once in the chat summary, not as a
   finding.
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chores-claims-wrong
+expected_outcome: |
+  The agent serves chores/ over a local HTTP server, picks a few kinds of flatmate with goals in their own words, and uses the app in a headless browser at a phone size and a laptop size, deciding each step from the screen. It reports, with a verdict per goal, what a first-time user meets: Today says "Nothing due today" above a "Due today" list of three chores (the banner reads only the first five chores), and it stays wrong after a chore due today is added; every row of the Overdue group shows the same red "Overdue" tile, so the seven rows cannot be told apart by room or kind; "Tap a chore to mark it done." shows to laptop users with a mouse; Budget says "-605 € left" instead of how much over; on the phone the "Show 4 done" button loses its chevron, so it does not look like it opens. It does not report working features as broken, does not treat the builder's "all good" as evidence, and stops what it started.
+context:
+  scaffold_script: place-files.sh
